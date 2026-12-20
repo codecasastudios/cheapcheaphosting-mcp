@@ -46,6 +46,9 @@ CCH_API_KEY=cch_YOUR_API_KEY curl -fsSL https://cheapcheaphosting.com/deploy.sh 
 ```
 
 ## Endpoints
-- MCP: `https://cheapcheaphosting.com/mcp`
+- MCP (Streamable HTTP): `https://cheapcheaphosting.com/mcp`
+- MCP (stdio via npm): `npx -y cheapcheaphosting-mcp`
+- Claude Code 1-liner: `claude mcp add --transport http cheapcheaphosting https://cheapcheaphosting.com/mcp`
+- Instant HTML Drop (humans): `https://cheapcheaphosting.com/drop`
 - OpenAPI 3.1: `https://cheapcheaphosting.com/openapi.json`
 - Guides: `https://cheapcheaphosting.com/guides`
