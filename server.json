@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.cheapcheaphosting/mcp",
+  "title": "CheapCheapHosting MCP Server",
+  "description": "Deploy static HTML, React/Vite, PHP 8.3, 1-Click WordPress, Node.js 22 apps, and 1-click Postgres/MySQL databases via Streamable HTTP MCP. 500 MB Free Forever, or £3–£30/yr flat.",
+  "version": "1.1.0",
+  "websiteUrl": "https://cheapcheaphosting.com/agents",
+  "repository": {
+    "url": "https://github.com/codecasastudios/cheapcheaphosting-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cheapcheaphosting.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer cch_<your_api_key> (optional for signup_free_site and search_domains)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# CheapCheapHosting MCP Server & Agent CLI
+
+Official Streamable HTTP **MCP server**, **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
+
+Deploy **Static HTML / React / Vite**, **PHP 8.3**, **1-Click WordPress**, **Node.js 22**, and **1-Click Isolated PostgreSQL & MySQL** straight from Cursor, Claude Code, Codex, ChatGPT, Grok Bot, or any MCP client.
+
+## Why CheapCheapHosting?
+
+| Host | Free Tier | Typical Paid Cost | Notes |
+| --- | --- | --- | --- |
+| **CheapCheapHosting** | **500 MB Free Forever** (no card, commercial OK) | **£3/yr (1 GB) – £30/yr (15 GB) flat** | Same price on renewal. Isolated containers, 1-click Postgres/MySQL, free HTTPS, 22 PayPal currencies. |
+| Vercel Pro | Hobby (non-commercial) | $20/user/month ($240+/yr) | Per-seat billing + bandwidth/function overages. |
+| Netlify Pro | Metered free tier | $19/member/month ($228+/yr) | Per-member billing + overage packs. |
+| Render / Railway / Heroku | Sleeps on idle / limited | $12–$30+/month per app + DB | Monthly per-service + separate DB fees. |
+| Traditional cPanel hosts | None | £10–£18/month on renewal | Intro promo jumps 3x–5x on renewal; shared noisy servers. |
+
+---
+
+## Quick Connect (Streamable HTTP MCP)
+
+**Endpoint:** `https://cheapcheaphosting.com/mcp`
+
+### Cursor (`.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "cheapcheaphosting": {
+      "url": "https://cheapcheaphosting.com/mcp",
+      "headers": {
+        "Authorization": "Bearer cch_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+### Claude Code
+```bash
+claude mcp add --transport http cheapcheaphosting https://cheapcheaphosting.com/mcp \
+  --header "Authorization: Bearer cch_YOUR_API_KEY"
+```
+
+### OpenAI Codex / ChatGPT / Grok Bot / Other MCP Clients
+- **Transport:** Streamable HTTP (`POST https://cheapcheaphosting.com/mcp`)
+- **Auth header:** `Authorization: Bearer cch_YOUR_API_KEY`
+- **No key yet?** Call the unauthenticated `signup_free_site` tool (or `POST https://cheapcheaphosting.com/api/v1/signup`) to create a **500 MB Free Forever** site and receive your `cch_...` Bearer API key immediately.
+
+---
+
+## Available MCP Tools (12)
+
+| Tool | Auth | Description |
+| --- | --- | --- |
+| `signup_free_site` | None | Create a 500 MB Free Forever account + return `cch_...` API key & live URL |
+| `search_domains` | None | Live domain availability & pricing across 22 currencies |
+| `get_site_info` | Bearer | Account, live URL, runtime, disk usage (files + DBs), quota, attached domains |
+| `deploy_static_git` | Bearer | Deploy a static HTML / React / Vite site from a public Git repo |
+| `deploy_php_git` | Bearer | Deploy a PHP 8.3 app in an isolated container |
+| `deploy_wordpress` | Bearer | 1-click WordPress deploy in an isolated PHP 8.3 container |
+| `deploy_node_git` | Bearer | Deploy a Node.js 22 app in an isolated container |
+| `get_site_logs` | Bearer | Read container stdout/stderr + status so agents can self-heal broken deploys |
+| `create_database` | Bearer | 1-click isolated PostgreSQL or MySQL on private internal network (`DATABASE_URL` / `MYSQL_URL`) |
+| `list_databases` | Bearer | List provisioned Postgres/MySQL databases & connection URLs |
+| `set_env_vars` | Bearer | Save custom env vars (e.g. Supabase/Neon `DATABASE_URL`, API keys) injected on deploy |
+| `attach_domain` | Bearer | Attach a custom domain with automatic free Let's Encrypt HTTPS |
+
+---
+
+## One-Line Terminal Deploy
+
+```bash
+# Usage: ... | bash -s -- [directory] [static|php|node]
+CCH_API_KEY=cch_YOUR_API_KEY curl -fsSL https://cheapcheaphosting.com/deploy.sh | bash -s -- ./dist static
+```
+
+## Agent Skill (`SKILL.md`) & Machine-Readable Specs
+
+- **Docs:** https://cheapcheaphosting.com/agents
+- **OpenAPI 3.1:** https://cheapcheaphosting.com/openapi.json
+- **Agent Skill:** https://cheapcheaphosting.com/skill.md
+- **llms.txt:** https://cheapcheaphosting.com/llms.txt
+- **Guides:** https://cheapcheaphosting.com/guides
