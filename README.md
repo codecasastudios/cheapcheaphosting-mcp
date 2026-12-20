@@ -1,14 +1,17 @@
 # CheapCheapHosting MCP Server & Agent CLI
 
-Official Streamable HTTP **MCP server**, **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
+Official Streamable HTTP **MCP server** (15 tools), **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
 
 Deploy **Static HTML / React / Vite**, **PHP 8.3**, **1-Click WordPress**, **Node.js 22**, and **1-Click Isolated PostgreSQL & MySQL** straight from Cursor, Claude Code, Codex, ChatGPT, Grok Bot, or any MCP client.
+
+- **1-Call Direct File Deploy (`deploy_files`):** Pass `{ "index.html": "...", "assets/app.js": "..." }` straight into one MCP tool call or `POST /api/v1/deploy/files` — **zero Git repo required** (UTF-8 or base64, up to 25 MB / site quota).
+- **Multi-Site per API Key (`create_site` & `list_sites`):** Host and manage multiple customer websites under a single `cch_...` API key (up to **5 free 500 MB sites per account**; paid sites unlimited) using optional `site_slug` across all site-scoped tools.
 
 ## Why CheapCheapHosting?
 
 | Host | Free Tier | Typical Paid Cost | Notes |
 | --- | --- | --- | --- |
-| **CheapCheapHosting** | **500 MB Free Forever** (no card, commercial OK) | **£3/yr (1 GB) – £30/yr (15 GB) flat** | Same price on renewal. Isolated containers, 1-click Postgres/MySQL, free HTTPS, 22 PayPal currencies. |
+| **CheapCheapHosting** | **500 MB Free Forever** (up to 5 free sites, no card, commercial OK) | **£3/yr (1 GB) – £30/yr (15 GB) flat** (up to 50 GB in dashboard) | Same price on renewal. Isolated containers, direct `deploy_files`, multi-site API key, 1-click Postgres/MySQL, free HTTPS, 22 PayPal currencies. |
 | Vercel Pro | Hobby (non-commercial) | $20/user/month ($240+/yr) | Per-seat billing + bandwidth/function overages. |
 | Netlify Pro | Metered free tier | $19/member/month ($228+/yr) | Per-member billing + overage packs. |
 | Render / Railway / Heroku | Sleeps on idle / limited | $12–$30+/month per app + DB | Monthly per-service + separate DB fees. |
@@ -56,13 +59,37 @@ claude mcp add --transport http cheapcheaphosting https://cheapcheaphosting.com/
 
 ---
 
-## Available MCP Tools (12)
+## Deploy in 1 Tool Call (Zero Git Repo)
+
+Call `deploy_files` (or `POST https://cheapcheaphosting.com/api/v1/deploy/files`):
+
+```json
+{
+  "runtime": "static",
+  "site_slug": "client-acme",
+  "files": {
+    "index.html": "<!doctype html><h1>Hello from Acme</h1><link rel='stylesheet' href='assets/style.css'>",
+    "assets/style.css": "body { font-family: system-ui; max-width: 680px; margin: 3rem auto; }"
+  }
+}
+```
+
+Supports `static` (default), `php` (PHP 8.3), and `node` (Node.js 22), nested paths, and base64-encoded binary files (`{ "content": "...", "encoding": "base64" }`).
+
+---
+
+## Available MCP Tools (15)
+
+All site-scoped tools accept an optional `site_slug` argument to target any site on your account (defaults to your primary site).
 
 | Tool | Auth | Description |
 | --- | --- | --- |
 | `signup_free_site` | None | Create a 500 MB Free Forever account + return `cch_...` API key & live URL |
 | `search_domains` | None | Live domain availability & pricing across 22 currencies |
-| `get_site_info` | Bearer | Account, live URL, runtime, disk usage (files + DBs), quota, attached domains |
+| `list_sites` | Bearer | List all sites on the authenticated account (slug, URL, runtime, plan, quota, disk usage, domains) |
+| `create_site` | Bearer | Create an additional site under the same API key (up to 5 free 500 MB sites per account; paid sites unlimited) |
+| `deploy_files` | Bearer | Deploy static, PHP 8.3, or Node.js 22 files directly in 1 call with zero Git repo (UTF-8 or base64, up to 25 MB) |
+| `get_site_info` | Bearer | Account, live URL, runtime, disk usage (files + DBs), quota, attached domains, databases |
 | `deploy_static_git` | Bearer | Deploy a static HTML / React / Vite site from a public Git repo |
 | `deploy_php_git` | Bearer | Deploy a PHP 8.3 app in an isolated container |
 | `deploy_wordpress` | Bearer | 1-click WordPress deploy in an isolated PHP 8.3 container |
