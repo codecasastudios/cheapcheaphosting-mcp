@@ -16,6 +16,15 @@ Deploy **Static HTML / React / Vite**, **PHP 8.3**, **1-Click WordPress**, **Nod
 
 ---
 
+## Try it on Glama
+
+Browse tools, check the [tool definition quality score](https://tdqs.dev), and test this server online with [MCP Inspector](https://glama.ai/mcp/inspector) on our Glama listing:
+
+[![codecasastudios/cheapcheaphosting-mcp MCP server](https://glama.ai/mcp/servers/codecasastudios/cheapcheaphosting-mcp/badges/score.svg)](https://glama.ai/mcp/servers/codecasastudios/cheapcheaphosting-mcp)
+
+- Listing: https://glama.ai/mcp/servers/codecasastudios/cheapcheaphosting-mcp
+- Live MCP endpoint: https://cheapcheaphosting.com/mcp
+
 ## Quick Connect (Streamable HTTP MCP)
 
 **Endpoint:** `https://cheapcheaphosting.com/mcp`
