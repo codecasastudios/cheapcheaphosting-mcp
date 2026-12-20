@@ -1,14 +1,14 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "com.cheapcheaphosting/mcp",
-  "title": "CheapCheapHosting MCP Server",
-  "description": "Deploy static HTML, React/Vite, PHP 8.3, 1-Click WordPress, Node.js 22 apps, and 1-click Postgres/MySQL databases via Streamable HTTP MCP. 500 MB Free Forever, or £3–£30/yr flat.",
-  "version": "1.1.0",
-  "websiteUrl": "https://cheapcheaphosting.com/agents",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.codecasastudios/cheapcheaphosting",
+  "title": "CheapCheapHosting",
+  "description": "Deploy HTML, PHP 8.3, WordPress, Node.js 22, Postgres & MySQL sites. 500 MB free forever.",
+  "websiteUrl": "https://cheapcheaphosting.com",
   "repository": {
     "url": "https://github.com/codecasastudios/cheapcheaphosting-mcp",
     "source": "github"
   },
+  "version": "1.1.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer cch_<your_api_key> (optional for signup_free_site and search_domains)",
+          "description": "Optional for signup_free_site; Bearer cch_YOUR_API_KEY for site management and deployment tools",
           "isRequired": false,
           "isSecret": true
         }
