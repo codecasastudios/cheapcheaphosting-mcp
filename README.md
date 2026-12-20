@@ -1,11 +1,12 @@
 # CheapCheapHosting MCP Server & Agent CLI
 
-Official Streamable HTTP **MCP server** (15 tools), **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
+Official Streamable HTTP **MCP server** (16 tools), **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
 
 Deploy **Static HTML / React / Vite**, **PHP 8.3**, **1-Click WordPress**, **Node.js 22**, and **1-Click Isolated PostgreSQL & MySQL** straight from Cursor, Claude Code, Codex, ChatGPT, Grok Bot, or any MCP client.
 
 - **1-Call Direct File Deploy (`deploy_files`):** Pass `{ "index.html": "...", "assets/app.js": "..." }` straight into one MCP tool call or `POST /api/v1/deploy/files` — **zero Git repo required** (UTF-8 or base64, up to 25 MB / site quota).
 - **Multi-Site per API Key (`create_site` & `list_sites`):** Host and manage multiple customer websites under a single `cch_...` API key (up to **5 free 500 MB sites per account**; paid sites unlimited) using optional `site_slug` across all site-scoped tools.
+- **Site Password Protection / Preview Mode (`set_site_access`):** Hide work-in-progress sites behind a password (off by default, toggleable via MCP, REST API, or `/dashboard`). Works across static, PHP, WordPress, and Node.js and automatically sends `X-Robots-Tag: noindex, nofollow` while locked.
 
 ## Why CheapCheapHosting?
 
@@ -78,7 +79,7 @@ Supports `static` (default), `php` (PHP 8.3), and `node` (Node.js 22), nested pa
 
 ---
 
-## Available MCP Tools (15)
+## Available MCP Tools (16)
 
 All site-scoped tools accept an optional `site_slug` argument to target any site on your account (defaults to your primary site).
 
@@ -98,6 +99,7 @@ All site-scoped tools accept an optional `site_slug` argument to target any site
 | `create_database` | Bearer | 1-click isolated PostgreSQL or MySQL on private internal network (`DATABASE_URL` / `MYSQL_URL`) |
 | `list_databases` | Bearer | List provisioned Postgres/MySQL databases & connection URLs |
 | `set_env_vars` | Bearer | Save custom env vars (e.g. Supabase/Neon `DATABASE_URL`, API keys) injected on deploy |
+| `set_site_access` | Bearer | Toggle password protection / preview mode (`enabled`, optional `password` min 4 chars, optional `site_slug`); auto-adds `X-Robots-Tag: noindex, nofollow` across all runtimes |
 | `attach_domain` | Bearer | Attach a custom domain with automatic free Let's Encrypt HTTPS |
 
 ---

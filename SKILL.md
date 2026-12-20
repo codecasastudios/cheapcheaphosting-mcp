@@ -26,7 +26,7 @@ description: Deploy static HTML, PHP 8.3, 1-Click WordPress, Node.js 22 apps, an
 }
 ```
 
-## MCP Tools (15)
+## MCP Tools (16)
 - `signup_free_site` (no auth) — create free 500 MB account + site + receive `cch_...` API key
 - `search_domains` (no auth) — live domain availability & pricing
 - `list_sites` — list all sites on the authenticated account (slug, URL, runtime, plan, quota, disk usage, domains)
@@ -37,6 +37,7 @@ description: Deploy static HTML, PHP 8.3, 1-Click WordPress, Node.js 22 apps, an
 - `get_site_logs` — read container stdout/stderr to self-heal broken deploys (optional `site_slug`)
 - `create_database` (`postgres` or `mysql`) & `list_databases` — 1-click isolated DBs auto-injected as `DATABASE_URL` / `MYSQL_URL` (optional `site_slug`)
 - `set_env_vars` — save custom env vars (e.g. Supabase/Neon `DATABASE_URL`, API keys; optional `site_slug`)
+- `set_site_access` — toggle password protection / preview mode (`enabled`, optional `password` min 4 chars, optional `site_slug`); off by default, protects static/PHP/WordPress/Node.js, and automatically sends `X-Robots-Tag: noindex, nofollow` while locked
 - `attach_domain` — attach a custom domain (point A record to `57.129.144.93` for automatic free HTTPS; optional `site_slug`)
 
 ## One-Line Terminal Deploy
