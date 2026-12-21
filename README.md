@@ -1,4 +1,6 @@
 # CheapCheapHosting MCP Server & Agent CLI
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-codecasastudios-cheapcheaphosting-mcp-59cf29cc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-codecasastudios-cheapcheaphosting-mcp-59cf29cc)
+
 
 [![Install in Claude](https://img.shields.io/badge/Install%20in-Claude-047857?style=for-the-badge)](https://claude.ai/customize/plugins/id/09e63056-beaf-43f4-b571-0e604a980e37%40anthropic-plugin-directory?via=directory)
 [![npm version](https://img.shields.io/npm/v/cheapcheaphosting-mcp?style=for-the-badge&color=0f172a)](https://www.npmjs.com/package/cheapcheaphosting-mcp)
