@@ -1,12 +1,17 @@
 # CheapCheapHosting MCP Server & Agent CLI
 
+[![Install in Claude](https://img.shields.io/badge/Install%20in-Claude-047857?style=for-the-badge)](https://claude.ai/customize/plugins/id/09e63056-beaf-43f4-b571-0e604a980e37%40anthropic-plugin-directory?via=directory)
+[![npm version](https://img.shields.io/npm/v/cheapcheaphosting-mcp?style=for-the-badge&color=0f172a)](https://www.npmjs.com/package/cheapcheaphosting-mcp)
+
+**[Install in Claude](https://claude.ai/customize/plugins/id/09e63056-beaf-43f4-b571-0e604a980e37%40anthropic-plugin-directory?via=directory)** · **[Drop HTML](https://cheapcheaphosting.com/drop)** · **[Domains](https://cheapcheaphosting.com/domains)** · **[Agents & MCP Docs](https://cheapcheaphosting.com/agents)**
+
 Official Streamable HTTP **MCP server** (19 tools), **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
 
 Deploy **Static HTML / React / Vite**, **PHP 8.3**, **1-Click WordPress**, **Node.js 22**, and **1-Click Isolated PostgreSQL & MySQL** straight from Cursor, Claude Code, Codex, ChatGPT, Grok Bot, or any MCP client.
 
 - **1-Call Direct File Deploy (`deploy_files`):** Pass `{ "index.html": "...", "assets/app.js": "..." }` straight into one MCP tool call or `POST /api/v1/deploy/files` — **zero Git repo required** (UTF-8 or base64, up to 25 MB / site quota).
 - **Multi-Site per API Key (`create_site` & `list_sites`):** Host and manage multiple customer websites under a single `cch_...` API key (up to **5 free 500 MB sites per account**; paid sites unlimited) using optional `site_slug` across all site-scoped tools.
-- **Direct PayPal Domain Buying for AI Agents (`buy_domain` & `check_domain_order`):** Search live availability and generate a **1-click PayPal checkout link** at a competitive **15% markup** across 22 currencies. Works authenticated (auto-configures DNS + free HTTPS for your site on payment) or standalone with just `domain` + `email` (no account required beforehand).
+- **Direct PayPal Domain Buying for AI Agents (`buy_domain` & `check_domain_order`):** Search live availability and generate a **1-click PayPal checkout link** at transparent pricing across 22 currencies. Works authenticated (auto-configures DNS + free HTTPS for your site on payment) or standalone with just `domain` + `email` (no account required beforehand).
 - **Site Password Protection / Preview Mode (`set_site_access`):** Hide work-in-progress sites behind a password (off by default, toggleable via MCP, REST API, or `/dashboard`). Works across static, PHP, WordPress, and Node.js and automatically sends `X-Robots-Tag: noindex, nofollow` while locked.
 
 ## Why CheapCheapHosting?
@@ -88,7 +93,7 @@ All site-scoped tools accept an optional `site_slug` argument to target any site
 | --- | --- | --- |
 | `signup_free_site` | None | Create a 500 MB Free Forever account + return `cch_...` API key, live URL & 24h 1-click `dashboard_login_url` |
 | `create_login_link` | Bearer | Generate a fresh 30-minute single-use 1-click `dashboard_login_url` for the human owner |
-| `search_domains` | None | Live domain availability & competitive 15%-markup pricing across 22 currencies |
+| `search_domains` | None | Live domain availability & transparent pricing across 22 currencies |
 | `buy_domain` | Optional | Create a 1-click PayPal `approve_url` to buy a domain (auto-attaches DNS + HTTPS with Bearer auth, or standalone with just `domain` + `email`) |
 | `check_domain_order` | Optional | Check PayPal domain order status (`order_id` + `lookup_token` or Bearer auth) to confirm registration & live HTTPS |
 | `list_sites` | Bearer | List all sites on the authenticated account (slug, URL, runtime, plan, quota, disk usage, domains) |
