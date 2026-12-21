@@ -21,7 +21,7 @@
     "nodejs",
     "php"
   ],
-  "icon": "./logo.png",
+  "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://cheapcheaphosting.com",
   "supportUrl": "https://cheapcheaphosting.com/support",
   "privacyPolicyUrl": "https://cheapcheaphosting.com/privacy",
