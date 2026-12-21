@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "cheapcheaphosting": {
+      "type": "http",
       "url": "https://cheapcheaphosting.com/mcp"
     }
   }

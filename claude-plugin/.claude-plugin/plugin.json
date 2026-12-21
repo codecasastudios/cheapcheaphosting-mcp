@@ -1,0 +1,29 @@
+{
+  "name": "cheapcheaphosting",
+  "displayName": "CheapCheapHosting",
+  "version": "1.0.0",
+  "description": "Create HTTPS web hosting sites, deploy static, Node.js, PHP, or WordPress apps, provision Postgres or MySQL databases, and search or register custom domains with CheapCheapHosting.",
+  "author": {
+    "name": "CodeCasa Studios Ltd",
+    "email": "support@cheapcheaphosting.com",
+    "url": "https://cheapcheaphosting.com"
+  },
+  "homepage": "https://cheapcheaphosting.com",
+  "repository": "https://github.com/codecasastudios/cheapcheaphosting-mcp",
+  "license": "MIT",
+  "keywords": [
+    "hosting",
+    "domains",
+    "deployment",
+    "websites",
+    "databases",
+    "wordpress",
+    "nodejs",
+    "php"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://cheapcheaphosting.com",
+  "supportUrl": "https://cheapcheaphosting.com/support",
+  "privacyPolicyUrl": "https://cheapcheaphosting.com/privacy",
+  "termsOfServiceUrl": "https://cheapcheaphosting.com/terms"
+}
