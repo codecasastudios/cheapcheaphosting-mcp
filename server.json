@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.codecasastudios/cheapcheaphosting",
   "title": "CheapCheapHosting",
-  "description": "Direct PayPal domain buying + file-upload & multi-site hosting for HTML, PHP, WordPress, Node.js, Postgres & MySQL.",
+  "description": "Direct PayPal domain buying + hosting for HTML, PHP, WordPress, Node.js, Postgres & MySQL.",
   "websiteUrl": "https://cheapcheaphosting.com",
   "repository": {
     "url": "https://github.com/codecasastudios/cheapcheaphosting-mcp",
