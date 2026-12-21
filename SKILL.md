@@ -26,9 +26,12 @@ description: Deploy static HTML, PHP 8.3, 1-Click WordPress, Node.js 22 apps, an
 }
 ```
 
-## MCP Tools (16)
-- `signup_free_site` (no auth) — create free 500 MB account + site + receive `cch_...` API key
-- `search_domains` (no auth) — live domain availability & pricing
+## MCP Tools (19)
+- `signup_free_site` (no auth) — create free 500 MB account + site + receive `cch_...` API key + 24h 1-click `dashboard_login_url`
+- `create_login_link` — generate a fresh 30-minute single-use 1-click `dashboard_login_url` for the human owner
+- `search_domains` (no auth) — live domain availability & competitive 15%-markup pricing across 22 currencies
+- `buy_domain` (auth optional) — create a 1-click PayPal `approve_url` to buy any available domain (auto-attaches DNS + HTTPS with Bearer auth, or standalone with just `domain` + `email` — no account needed beforehand)
+- `check_domain_order` (auth optional) — poll a domain order (`order_id` + `lookup_token` or Bearer auth) to confirm PayPal payment, registration, and live HTTPS status
 - `list_sites` — list all sites on the authenticated account (slug, URL, runtime, plan, quota, disk usage, domains)
 - `create_site` — provision another site under the same API key (up to 5 free 500 MB sites per account; paid sites unlimited)
 - `deploy_files` — **direct file-upload deploy in 1 call (no Git repo required)**; pass `files` map (UTF-8 strings or `{ content, encoding: "base64" }`), optional `runtime` (`static`|`php`|`node`), optional `site_slug`

@@ -1,6 +1,6 @@
 {
   "name": "cheapcheaphosting-mcp",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Zero-dependency stdio-to-Streamable-HTTP MCP bridge for CheapCheapHosting (https://cheapcheaphosting.com/mcp)",
   "type": "module",
   "bin": {

@@ -1,11 +1,12 @@
 # CheapCheapHosting MCP Server & Agent CLI
 
-Official Streamable HTTP **MCP server** (16 tools), **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
+Official Streamable HTTP **MCP server** (19 tools), **SKILL.md**, and **one-line CLI deployer** for [CheapCheapHosting](https://cheapcheaphosting.com).
 
 Deploy **Static HTML / React / Vite**, **PHP 8.3**, **1-Click WordPress**, **Node.js 22**, and **1-Click Isolated PostgreSQL & MySQL** straight from Cursor, Claude Code, Codex, ChatGPT, Grok Bot, or any MCP client.
 
 - **1-Call Direct File Deploy (`deploy_files`):** Pass `{ "index.html": "...", "assets/app.js": "..." }` straight into one MCP tool call or `POST /api/v1/deploy/files` — **zero Git repo required** (UTF-8 or base64, up to 25 MB / site quota).
 - **Multi-Site per API Key (`create_site` & `list_sites`):** Host and manage multiple customer websites under a single `cch_...` API key (up to **5 free 500 MB sites per account**; paid sites unlimited) using optional `site_slug` across all site-scoped tools.
+- **Direct PayPal Domain Buying for AI Agents (`buy_domain` & `check_domain_order`):** Search live availability and generate a **1-click PayPal checkout link** at a competitive **15% markup** across 22 currencies. Works authenticated (auto-configures DNS + free HTTPS for your site on payment) or standalone with just `domain` + `email` (no account required beforehand).
 - **Site Password Protection / Preview Mode (`set_site_access`):** Hide work-in-progress sites behind a password (off by default, toggleable via MCP, REST API, or `/dashboard`). Works across static, PHP, WordPress, and Node.js and automatically sends `X-Robots-Tag: noindex, nofollow` while locked.
 
 ## Why CheapCheapHosting?
@@ -79,14 +80,17 @@ Supports `static` (default), `php` (PHP 8.3), and `node` (Node.js 22), nested pa
 
 ---
 
-## Available MCP Tools (16)
+## Available MCP Tools (19)
 
 All site-scoped tools accept an optional `site_slug` argument to target any site on your account (defaults to your primary site).
 
 | Tool | Auth | Description |
 | --- | --- | --- |
-| `signup_free_site` | None | Create a 500 MB Free Forever account + return `cch_...` API key & live URL |
-| `search_domains` | None | Live domain availability & pricing across 22 currencies |
+| `signup_free_site` | None | Create a 500 MB Free Forever account + return `cch_...` API key, live URL & 24h 1-click `dashboard_login_url` |
+| `create_login_link` | Bearer | Generate a fresh 30-minute single-use 1-click `dashboard_login_url` for the human owner |
+| `search_domains` | None | Live domain availability & competitive 15%-markup pricing across 22 currencies |
+| `buy_domain` | Optional | Create a 1-click PayPal `approve_url` to buy a domain (auto-attaches DNS + HTTPS with Bearer auth, or standalone with just `domain` + `email`) |
+| `check_domain_order` | Optional | Check PayPal domain order status (`order_id` + `lookup_token` or Bearer auth) to confirm registration & live HTTPS |
 | `list_sites` | Bearer | List all sites on the authenticated account (slug, URL, runtime, plan, quota, disk usage, domains) |
 | `create_site` | Bearer | Create an additional site under the same API key (up to 5 free 500 MB sites per account; paid sites unlimited) |
 | `deploy_files` | Bearer | Deploy static, PHP 8.3, or Node.js 22 files directly in 1 call with zero Git repo (UTF-8 or base64, up to 25 MB) |
